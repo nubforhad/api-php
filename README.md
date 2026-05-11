@@ -1,66 +1,192 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Blog REST API - শেখার জন্য তৈরি
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 10 দিয়ে তৈরি একটি সম্পূর্ণ Blog REST API। এই প্রজেক্ট থেকে আপনি শিখতে পারবেন:
 
-## About Laravel
+- **REST API** কিভাবে কাজ করে
+- **CRUD Operations** (Create, Read, Update, Delete)
+- **Authentication** (Laravel Sanctum)
+- **Eloquent Relationships** (One to Many, BelongsTo)
+- **API Resources** (Response Formatting)
+- **Request Validation**
+- **Pagination, Filtering, Search**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ইনস্টলেশন / Setup
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```bash
+# ১. প্রজেক্ট ক্লোন করুন
+git clone <repo-url>
+cd laravel-blog-api
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# ২. ডিপেন্ডেন্সি ইনস্টল করুন
+composer install
 
-## Learning Laravel
+# ৩. .env ফাইল তৈরি করুন
+cp .env.example .env
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# ৪. .env ফাইলে ডাটাবেস সেটিং পরিবর্তন করুন
+# SQLite ব্যবহার করতে চাইলে:
+# DB_CONNECTION=sqlite
+# এবং database/database.sqlite ফাইল তৈরি করুন: touch database/database.sqlite
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+# ৫. অ্যাপ্লিকেশন কী তৈরি করুন
+php artisan key:generate
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# ৬. ডাটাবেস মাইগ্রেশন ও সিডিং
+php artisan migrate --seed
 
-## Laravel Sponsors
+# ৭. সার্ভার চালু করুন
+php artisan serve
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## টেস্ট লগইন তথ্য
 
-### Premium Partners
+| ইমেইল | পাসওয়ার্ড |
+|--------|-----------|
+| admin@blog.com | password123 |
+| forhad@blog.com | password123 |
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## API Endpoints (এন্ডপয়েন্ট)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Base URL: `http://localhost:8000/api`
 
-## Code of Conduct
+### Authentication (প্রমাণীকরণ)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Method | URL | বিবরণ | Auth? |
+|--------|-----|--------|-------|
+| POST | `/api/register` | নতুন অ্যাকাউন্ট তৈরি | না |
+| POST | `/api/login` | লগইন করে টোকেন নিন | না |
+| POST | `/api/logout` | লগআউট | হ্যাঁ |
+| GET | `/api/profile` | নিজের প্রোফাইল দেখুন | হ্যাঁ |
 
-## Security Vulnerabilities
+### Categories (ক্যাটাগরি)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Method | URL | বিবরণ | Auth? |
+|--------|-----|--------|-------|
+| GET | `/api/categories` | সব ক্যাটাগরি দেখুন | না |
+| GET | `/api/categories/{id}` | একটি ক্যাটাগরি দেখুন | না |
+| POST | `/api/categories` | নতুন ক্যাটাগরি তৈরি | হ্যাঁ |
+| PUT | `/api/categories/{id}` | ক্যাটাগরি আপডেট | হ্যাঁ |
+| DELETE | `/api/categories/{id}` | ক্যাটাগরি মুছুন | হ্যাঁ |
 
-## License
+### Posts (পোস্ট)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Method | URL | বিবরণ | Auth? |
+|--------|-----|--------|-------|
+| GET | `/api/posts` | সব পোস্ট দেখুন | না |
+| GET | `/api/posts?status=published` | ফিল্টার: published পোস্ট | না |
+| GET | `/api/posts?category_id=1` | ফিল্টার: ক্যাটাগরি অনুযায়ী | না |
+| GET | `/api/posts?search=laravel` | সার্চ করুন | না |
+| GET | `/api/posts/{id}` | একটি পোস্ট দেখুন | না |
+| POST | `/api/posts` | নতুন পোস্ট তৈরি | হ্যাঁ |
+| PUT | `/api/posts/{id}` | পোস্ট আপডেট | হ্যাঁ |
+| DELETE | `/api/posts/{id}` | পোস্ট মুছুন | হ্যাঁ |
+
+### Comments (কমেন্ট)
+
+| Method | URL | বিবরণ | Auth? |
+|--------|-----|--------|-------|
+| GET | `/api/posts/{post_id}/comments` | পোস্টের কমেন্ট দেখুন | না |
+| POST | `/api/posts/{post_id}/comments` | কমেন্ট করুন | হ্যাঁ |
+| DELETE | `/api/posts/{post_id}/comments/{id}` | কমেন্ট মুছুন | হ্যাঁ |
+
+---
+
+## ব্যবহারের উদাহরণ (cURL)
+
+### ১. রেজিস্ট্রেশন
+```bash
+curl -X POST http://localhost:8000/api/register \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "name": "আপনার নাম",
+    "email": "your@email.com",
+    "password": "password123",
+    "password_confirmation": "password123"
+  }'
+```
+
+### ২. লগইন
+```bash
+curl -X POST http://localhost:8000/api/login \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "email": "admin@blog.com",
+    "password": "password123"
+  }'
+```
+Response এ একটি `token` পাবেন। এই টোকেন দিয়ে পরবর্তী API কল করতে হবে।
+
+### ৩. নতুন পোস্ট তৈরি (টোকেন দিয়ে)
+```bash
+curl -X POST http://localhost:8000/api/posts \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{
+    "category_id": 1,
+    "title": "আমার প্রথম পোস্ট",
+    "slug": "amar-prothom-post",
+    "body": "এটি আমার প্রথম ব্লগ পোস্ট!",
+    "status": "published"
+  }'
+```
+
+### ৪. সব পোস্ট দেখা
+```bash
+curl http://localhost:8000/api/posts \
+  -H "Accept: application/json"
+```
+
+---
+
+## প্রজেক্ট স্ট্রাকচার (গুরুত্বপূর্ণ ফাইলসমূহ)
+
+```
+app/
+├── Http/
+│   ├── Controllers/Api/     # কন্ট্রোলার - বিজনেস লজিক
+│   │   ├── AuthController.php       # লগইন/রেজিস্ট্রেশন
+│   │   ├── CategoryController.php   # ক্যাটাগরি CRUD
+│   │   ├── PostController.php       # পোস্ট CRUD
+│   │   └── CommentController.php    # কমেন্ট
+│   ├── Requests/            # ভ্যালিডেশন নিয়ম
+│   │   ├── StoreCategoryRequest.php
+│   │   ├── UpdateCategoryRequest.php
+│   │   ├── StorePostRequest.php
+│   │   ├── UpdatePostRequest.php
+│   │   └── StoreCommentRequest.php
+│   └── Resources/           # API Response ফরম্যাট
+│       ├── CategoryResource.php
+│       ├── PostResource.php
+│       ├── CommentResource.php
+│       └── UserResource.php
+├── Models/                  # ডাটাবেস মডেল ও রিলেশনশিপ
+│   ├── User.php
+│   ├── Category.php
+│   ├── Post.php
+│   └── Comment.php
+database/
+├── migrations/              # ডাটাবেস টেবিল তৈরি
+└── seeders/                 # স্যাম্পল ডাটা
+routes/
+└── api.php                  # API রাউট ডিফাইন
+```
+
+## শেখার টিপস
+
+1. **প্রথমে `routes/api.php`** দেখুন - এখান থেকে বুঝবেন কোন URL কোন Controller এ যায়
+2. **তারপর Controller** দেখুন - বুঝবেন কিভাবে ডাটা প্রসেস হয়
+3. **Model** দেখুন - বুঝবেন ডাটাবেস রিলেশনশিপ
+4. **Migration** দেখুন - বুঝবেন ডাটাবেস স্ট্রাকচার
+5. **Postman** বা **Thunder Client (VS Code)** ব্যবহার করে API টেস্ট করুন
+
+## প্রযুক্তি
+
+- PHP 8.1+
+- Laravel 10
+- Laravel Sanctum (Authentication)
+- SQLite (ডাটাবেস)
